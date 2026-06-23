@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Data & model weights (too large for git - keep on Drive/Colab)
+dataset/raw/*
+dataset/processed/*
+dataset/masks/*
+dataset/augmented/*
+!dataset/raw/.gitkeep
+!dataset/processed/.gitkeep
+!dataset/masks/.gitkeep
+!dataset/augmented/.gitkeep
+models/checkpoints/*.pth
+!models/checkpoints/.gitkeep
+
+# Logs
+logs/tensorboard/*
+logs/training_logs/*
+!logs/tensorboard/.gitkeep
+!logs/training_logs/.gitkeep
+
+# Env / secrets
+.env
+*.pth
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS
+.DS_Store

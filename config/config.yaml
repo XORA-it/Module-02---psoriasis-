@@ -1,0 +1,35 @@
+# Module 2 - Psoriasis Detection Configuration
+
+paths:
+  dataset_root: "dataset/"
+  raw_dir: "dataset/raw/"
+  processed_dir: "dataset/processed/"
+  masks_dir: "dataset/masks/"
+  augmented_dir: "dataset/augmented/"
+  splits_dir: "dataset/splits/"
+  checkpoints_dir: "models/checkpoints/"
+  logs_dir: "logs/"
+
+image:
+  input_size: 256
+  channels: 3
+
+training:
+  batch_size: 8
+  num_epochs: 50
+  learning_rate: 0.0001
+  weight_decay: 0.00001
+  early_stopping_patience: 10
+
+severity_classifier:
+  num_classes: 3
+  class_names: ["Normal", "Early Psoriasis", "Psoriasis"]
+  backbone: "mobilenet_v2"
+
+skin_tone:
+  groups: ["Light", "Medium", "Dark"]
+
+api:
+  host: "0.0.0.0"
+  port: 5002
+  cors_origins: "*"
