@@ -1,12 +1,6 @@
-"""
-Flask API for Module 2 - Psoriasis Detection.
-Runs standalone on port 5002 (see config/config.yaml).
-
-Endpoint:
-    POST /predict
-    Body: multipart/form-data, field "image"
-    Response: JSON with label, confidence, skin_tone_group, mask overlay
-"""
+import sys
+import os
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import yaml
 from flask import Flask
@@ -15,7 +9,7 @@ from flask_cors import CORS
 from api.routes import predict_bp
 
 app = Flask(__name__)
-CORS(app)  # restrict origins in production via config["api"]["cors_origins"]
+CORS(app)
 
 app.register_blueprint(predict_bp)
 
