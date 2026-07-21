@@ -17,7 +17,7 @@ with open("config/config.yaml") as f:
 _device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 _model = AttentionUNet().to(_device)
 _model.load_state_dict(
-    torch.load(f"{_cfg['paths']['checkpoints_dir']}/attention_unet_best.pth", map_location=_device)
+    torch.load("models/checkpoints/attention_unet_best.pth", map_location=_device)
 )
 _model.eval()
 

@@ -1,1 +1,5 @@
 image_path,mask_path,skin_tone_group,label
+dataset/raw\1_Early_Psoriasis\early_002.jpeg,dataset/masks\1_Early_Psoriasis\early_002.png,Light,Early Psoriasis
+dataset/raw\0_Normal\normal_001.jpg,dataset/masks\0_Normal\normal_001.png,Medium,Normal
+dataset/raw\0_Normal\normal_004.jpeg,dataset/masks\0_Normal\normal_004.png,Dark,Normal
+dataset/raw\2_Psoriasis\psoriasis_007.jpeg,dataset/masks\2_Psoriasis\psoriasis_007.png,Medium,Psoriasis

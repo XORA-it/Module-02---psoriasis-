@@ -1,1 +1,15 @@
 image_path,mask_path,skin_tone_group,label
+dataset/raw\2_Psoriasis\psoriasis_006.jpeg,dataset/masks\2_Psoriasis\psoriasis_006.png,Dark,Psoriasis
+dataset/raw\0_Normal\normal_006.png,dataset/masks\0_Normal\normal_006.png,Medium,Normal
+dataset/raw\2_Psoriasis\psoriasis_001.jpg,dataset/masks\2_Psoriasis\psoriasis_001.png,Medium,Psoriasis
+dataset/raw\0_Normal\normal_005.jpeg,dataset/masks\0_Normal\normal_005.png,Dark,Normal
+dataset/raw\1_Early_Psoriasis\early_003.jpeg,dataset/masks\1_Early_Psoriasis\early_003.png,Light,Early Psoriasis
+dataset/raw\1_Early_Psoriasis\early_007.jpeg,dataset/masks\1_Early_Psoriasis\early_007.png,Medium,Early Psoriasis
+dataset/raw\2_Psoriasis\psoriasis_002.jpeg,dataset/masks\2_Psoriasis\psoriasis_002.png,Medium,Psoriasis
+dataset/raw\2_Psoriasis\psoriasis_005.jpeg,dataset/masks\2_Psoriasis\psoriasis_005.png,Light,Psoriasis
+dataset/raw\0_Normal\normal_007.png,dataset/masks\0_Normal\normal_007.png,Light,Normal
+dataset/raw\1_Early_Psoriasis\early_006.jpeg,dataset/masks\1_Early_Psoriasis\early_006.png,Light,Early Psoriasis
+dataset/raw\2_Psoriasis\psoriasis_004.jpeg,dataset/masks\2_Psoriasis\psoriasis_004.png,Medium,Psoriasis
+dataset/raw\1_Early_Psoriasis\early_004.jpeg,dataset/masks\1_Early_Psoriasis\early_004.png,Light,Early Psoriasis
+dataset/raw\0_Normal\normal_002.jpg,dataset/masks\0_Normal\normal_002.png,Light,Normal
+dataset/raw\1_Early_Psoriasis\early_005.jpeg,dataset/masks\1_Early_Psoriasis\early_005.png,Light,Early Psoriasis
