@@ -20,11 +20,11 @@ consistent across the Fitzpatrick skin-tone spectrum.
 | Component | Status |
 |---|---|
 | Dataset collection & CVAT masks | done |
-| Skin-tone classifier (MobileNetV2) | done |
+| Skin-tone classifier (ITA-based) | done |
 | Adaptive CLAHE preprocessing | done |
 | Augmentation (LAB skin-tone simulation) | done |
 | Attention U-Net training | in progress |
-| Severity classifier training | pending |
+| Severity classifier training & integration | pending |
 | Evaluation (IoU / Dice / fairness) | pending |
 | Flask API | pending |
 | XORA web-app integration | pending |
@@ -38,11 +38,6 @@ python -m venv venv
 source venv/bin/activate   # Windows: venv\Scripts\activate
 pip install -r requirements.txt
 ```
-
-Then paste your already-completed implementations into these two files
-(they currently raise `NotImplementedError` as placeholders):
-- `services/skin_tone_classifier.py`
-- `services/preprocessing_service.py`
 
 ## Training
 

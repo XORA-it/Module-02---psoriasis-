@@ -4,6 +4,7 @@ import numpy as np
 from services.preprocessing_service import preprocess_image
 from services.skin_tone_classifier import classify_skin_tone
 from services.postprocessing_service import clean_mask, overlay_mask
+from services.severity_classifier_service import classify_severity
 from models.architectures.attention_unet import AttentionUNet
 import torch
 import yaml
@@ -34,27 +35,19 @@ def run_full_pipeline(file_storage):
     raw_mask = probs.squeeze().cpu().numpy()
     clean = clean_mask(raw_mask)
 
-    # Coverage-based severity
+    label, confidence = classify_severity(preprocessed, clean)
+
+    # Lesion coverage - informational only, not used for classification
     lesion_pixels = int((clean > 127).sum())
     total_pixels = 256 * 256
     coverage = lesion_pixels / total_pixels * 100
-
-    if coverage < 2:
-        label = "Normal"
-        confidence = round(100 - coverage * 10, 2)
-    elif coverage < 15:
-        label = "Early Psoriasis"
-        confidence = round(50 + coverage * 2, 2)
-    else:
-        label = "Psoriasis"
-        confidence = round(min(95, 60 + coverage), 2)
 
     overlay_b64, original_b64 = overlay_mask(image, clean)
 
     return {
         "skin_tone_group": skin_tone_group,
         "label": label,
-        "confidence": confidence,
+        "confidence": round(confidence, 2),
         "coverage_percent": round(coverage, 2),
         "mask_overlay_base64": overlay_b64,
         "original_image_base64": original_b64,
