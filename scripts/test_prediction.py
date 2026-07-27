@@ -10,12 +10,13 @@ import matplotlib.pyplot as plt
 from services.skin_tone_classifier import classify_skin_tone
 from services.preprocessing_service import preprocess_image
 from services.postprocessing_service import clean_mask
+from services.severity_classifier_service import classify_severity
 from models.architectures.attention_unet import AttentionUNet
 
 # ============================
 # CONFIG — image path දෙන්න
 # ============================
-IMAGE_PATH = r"C:\Users\LOQ\Downloads\archive (6)\only pso\PSORIASIS\PS_MISC_00004.jpeg"  # ← ඔයාගේ image path
+IMAGE_PATH = r"C:\Users\LOQ\OneDrive\Desktop\dataset\1_Early_Psoriasis\early_002.jpeg"  # ← ඔයාගේ image path
 CHECKPOINT = r"models\checkpoints\attention_unet_best.pth"
 # ============================
 
@@ -47,23 +48,18 @@ def predict(image_path):
     raw_mask = probs.squeeze().cpu().numpy()
     clean = clean_mask(raw_mask)
 
-    # Severity (coverage based)
+    label, confidence = classify_severity(preprocessed, clean)
+
+    # Lesion coverage - informational only, not used for classification
     lesion_pixels = int((clean > 127).sum())
     total_pixels = 256 * 256
     coverage = lesion_pixels / total_pixels * 100
-
-    if coverage < 2:
-        label = "Normal"
-    elif coverage < 15:
-        label = "Early Psoriasis"
-    else:
-        label = "Psoriasis"
 
     # Results
     print(f"\n{'='*40}")
     print(f"Skin Tone:    {skin_tone}")
     print(f"Coverage:     {coverage:.1f}%")
-    print(f"Prediction:   {label}")
+    print(f"Prediction:   {label} ({confidence:.1f}% confidence)")
     print(f"{'='*40}")
 
     # Show images
@@ -78,7 +74,7 @@ def predict(image_path):
     axes[1].axis('off')
 
     axes[2].imshow(clean, cmap='gray')
-    axes[2].set_title(f'Lesion Mask\nPrediction: {label}\nCoverage: {coverage:.1f}%')
+    axes[2].set_title(f'Lesion Mask\nPrediction: {label} ({confidence:.1f}%)\nCoverage: {coverage:.1f}%')
     axes[2].axis('off')
 
     plt.suptitle(f'XORA Module 2 — Psoriasis Detection', fontsize=14)
