@@ -2,6 +2,7 @@
 Single entry point that regenerates every metric and diagram used in the
 FYP report: segmentation metrics (Part 1), severity-classifier metrics
 (Part 2), per-skin-tone fairness (Part 3), training curves (Part 4),
+qualitative predictions (Part 5), and a text summary (Part 6).
 
 Run: python evaluation/evaluate_all.py
 Outputs land in evaluation/reports/.
