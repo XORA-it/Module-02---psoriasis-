@@ -19,10 +19,29 @@ _model.load_state_dict(
 )
 _model.eval()
 
+# NOTE: this threshold/color range is duplicated in scripts/augment_full.py
+# (dataset curation uses the same check) - keep both in sync if it changes.
+_SKIN_RATIO_THRESHOLD = 0.08
+
+
+def _has_enough_skin(image_bgr, threshold=_SKIN_RATIO_THRESHOLD):
+    ycrcb = cv2.cvtColor(image_bgr, cv2.COLOR_BGR2YCrCb)
+    lower = np.array([0, 135, 85], dtype=np.uint8)
+    upper = np.array([255, 180, 135], dtype=np.uint8)
+    mask = cv2.inRange(ycrcb, lower, upper)
+    ratio = (mask > 0).sum() / mask.size
+    return ratio >= threshold
+
 
 def run_full_pipeline(file_storage):
     file_bytes = np.frombuffer(file_storage.read(), np.uint8)
     image = cv2.imdecode(file_bytes, cv2.IMREAD_COLOR)
+
+    if not _has_enough_skin(image):
+        raise ValueError(
+            "Not a skin image: fewer than 8% of pixels look like skin. "
+            "Please upload a clear photo of the affected skin area."
+        )
 
     skin_tone_group = classify_skin_tone(image)
     preprocessed = preprocess_image(image, skin_tone_group)
