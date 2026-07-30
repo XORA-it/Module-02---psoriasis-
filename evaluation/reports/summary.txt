@@ -15,7 +15,13 @@ SEVERITY CLASSIFICATION (MobileNetV2):
   Early Psoriasis F1: 0.31
   Psoriasis F1: 0.67
 
-FAIRNESS (Per Skin Tone):
+FAIRNESS (Per Skin Tone, all images):
   Light  IoU: 0.6798  Dice: 0.7564  (N=13)
   Medium IoU: 0.8013  Dice: 0.8244  (N=7)
   Dark   IoU: 0.7031  Dice: 0.7708  (N=17)
+
+FAIRNESS (Per Skin Tone, disease-only, N=20):
+  Overall disease-only IoU: 0.6199  Dice: 0.7354
+  Light  IoU: 0.6046  Dice: 0.7292  (N=8)
+  Medium IoU: 0.8047  Dice: 0.8854  (N=2)
+  Dark   IoU: 0.5952  Dice: 0.7104  (N=10)

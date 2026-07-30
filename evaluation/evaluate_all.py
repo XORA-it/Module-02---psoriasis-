@@ -115,6 +115,7 @@ def run_segmentation_eval(cfg, device):
             per_image.append({
                 "filename": os.path.basename(row["image_path"]),
                 "skin_tone_group": row["skin_tone_group"],
+                "label": row["label"],
                 "iou": iou, "dice": dice, "precision": precision, "recall": recall,
             })
 
@@ -270,6 +271,30 @@ def run_fairness_eval(cfg, seg_results):
         print(f"{group:<10}{n:<6}{mean_iou:<12.4f}{mean_dice:<12.4f}")
         summary[group] = {"n": n, "iou": mean_iou, "dice": mean_dice}
 
+    # Disease-only breakdown (excludes Normal images, whose all-black mask
+    # makes a correct prediction trivially score IoU=1.0 and inflates the
+    # overall average) - this is the harder, more honest number for lesion
+    # segmentation quality, and the one that actually stresses the
+    # skin-tone-adaptive preprocessing this project is built around.
+    disease_df = per_image_df[per_image_df["label"] != "Normal"]
+    print(f"\nDisease-only (Early Psoriasis + Psoriasis, N={len(disease_df)}):")
+    print(f"  Mean IoU:  {disease_df['iou'].mean():.4f}")
+    print(f"  Mean Dice: {disease_df['dice'].mean():.4f}")
+
+    disease_summary = {}
+    print(f"\n{'Skin Tone':<10}{'N':<6}{'Mean IoU':<12}{'Mean Dice':<12}  (disease-only)")
+    for group in groups:
+        sub = disease_df[disease_df["skin_tone_group"] == group]
+        n = len(sub)
+        if n == 0:
+            print(f"{group:<10}{0:<6}{'N/A':<12}{'N/A':<12}")
+            disease_summary[group] = {"n": 0, "iou": None, "dice": None}
+            continue
+        mean_iou = sub["iou"].mean()
+        mean_dice = sub["dice"].mean()
+        print(f"{group:<10}{n:<6}{mean_iou:<12.4f}{mean_dice:<12.4f}")
+        disease_summary[group] = {"n": n, "iou": mean_iou, "dice": mean_dice}
+
     overall_iou = per_image_df["iou"].mean()
 
     fig, ax = plt.subplots(figsize=(8, 5))
@@ -308,7 +333,28 @@ def run_fairness_eval(cfg, seg_results):
     ax2.set_title("Test Set Skin Tone Distribution", color=TEXT)
     _save(fig2, "skin_tone_distribution.png")
 
-    return summary
+    # all-images vs disease-only comparison, overall and per skin tone -
+    # the gap here is exactly the "Normal images inflate IoU" effect
+    fig3, ax3 = plt.subplots(figsize=(9, 5))
+    cats = ["Overall"] + groups
+    all_vals = [overall_iou] + [summary[g]["iou"] or 0 for g in groups]
+    disease_vals = [disease_df["iou"].mean()] + [disease_summary[g]["iou"] or 0 for g in groups]
+    x = np.arange(len(cats))
+    width = 0.35
+    ax3.bar(x - width / 2, all_vals, width, label="All images", color=TEAL)
+    ax3.bar(x + width / 2, disease_vals, width, label="Disease-only", color=RED)
+    ax3.set_xticks(x)
+    ax3.set_xticklabels(cats)
+    ax3.set_ylim(0, 1.1)
+    ax3.set_ylabel("Mean IoU")
+    ax3.set_title("Segmentation IoU: All Images vs Disease-Only")
+    _style_axes(fig3, ax3)
+    ax3.legend(facecolor=PANEL, edgecolor=GRID, labelcolor=TEXT)
+    _save(fig3, "disease_only_iou.png")
+
+    return {"all": summary, "disease_only": disease_summary,
+            "disease_only_overall": {"n": len(disease_df), "iou": disease_df["iou"].mean(),
+                                      "dice": disease_df["dice"].mean()}}
 
 
 # ============================================================
@@ -498,11 +544,20 @@ def write_summary(seg_results, severity_results, fairness_summary):
         lines.append("  N/A (checkpoint or test data not found)")
     lines.append("")
 
-    lines.append("FAIRNESS (Per Skin Tone):")
+    lines.append("FAIRNESS (Per Skin Tone, all images):")
     if fairness_summary is not None:
-        for group, s in fairness_summary.items():
+        for group, s in fairness_summary["all"].items():
             if s["n"] == 0:
                 lines.append(f"  {group:<6} N=0 (no test samples)")
+            else:
+                lines.append(f"  {group:<6} IoU: {s['iou']:.4f}  Dice: {s['dice']:.4f}  (N={s['n']})")
+        lines.append("")
+        d = fairness_summary["disease_only_overall"]
+        lines.append(f"FAIRNESS (Per Skin Tone, disease-only, N={d['n']}):")
+        lines.append(f"  Overall disease-only IoU: {d['iou']:.4f}  Dice: {d['dice']:.4f}")
+        for group, s in fairness_summary["disease_only"].items():
+            if s["n"] == 0:
+                lines.append(f"  {group:<6} N=0 (no disease samples)")
             else:
                 lines.append(f"  {group:<6} IoU: {s['iou']:.4f}  Dice: {s['dice']:.4f}  (N={s['n']})")
     else:
