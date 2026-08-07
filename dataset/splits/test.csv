@@ -1,38 +1,305 @@
 image_path,mask_path,skin_tone_group,label
-dataset/raw\0_Normal\normal_002.jpg,dataset/masks\0_Normal\normal_002.png,Light,Normal
-dataset/raw\0_Normal\normal_072.png,dataset/masks\0_Normal\normal_072.png,Medium,Normal
-dataset/raw\2_Psoriasis\psoriasis_001.jpg,dataset/masks\2_Psoriasis\psoriasis_001.png,Medium,Psoriasis
-dataset/raw\1_Early_Psoriasis\early_28.jpg,dataset/masks\1_Early_Psoriasis\early_28.png,Dark,Early Psoriasis
-dataset/raw\0_Normal\normal_057.jpeg,dataset/masks\0_Normal\normal_057.png,Light,Normal
-dataset/raw\1_Early_Psoriasis\early_21.jpg,dataset/masks\1_Early_Psoriasis\early_21.png,Dark,Early Psoriasis
-dataset/raw\2_Psoriasis\psoriasis_081.jpg,dataset/masks\2_Psoriasis\psoriasis_081.png,Dark,Psoriasis
-dataset/raw\2_Psoriasis\psoriasis_030.jpg,dataset/masks\2_Psoriasis\psoriasis_030.png,Dark,Psoriasis
-dataset/raw\2_Psoriasis\psoriasis_017.jpg,dataset/masks\2_Psoriasis\psoriasis_017.png,Dark,Psoriasis
-dataset/raw\2_Psoriasis\psoriasis_034.jpg,dataset/masks\2_Psoriasis\psoriasis_034.png,Light,Psoriasis
-dataset/raw\0_Normal\normal_051.jpeg,dataset/masks\0_Normal\normal_051.png,Dark,Normal
-dataset/raw\1_Early_Psoriasis\early_57.jpg,dataset/masks\1_Early_Psoriasis\early_57.png,Light,Early Psoriasis
-dataset/raw\2_Psoriasis\psoriasis_092.jpg,dataset/masks\2_Psoriasis\psoriasis_092.png,Dark,Psoriasis
-dataset/raw\2_Psoriasis\psoriasis_005.jpeg,dataset/masks\2_Psoriasis\psoriasis_005.png,Light,Psoriasis
-dataset/raw\1_Early_Psoriasis\early_43.jpg,dataset/masks\1_Early_Psoriasis\early_43.png,Dark,Early Psoriasis
-dataset/raw\0_Normal\normal_060.png,dataset/masks\0_Normal\normal_060.png,Medium,Normal
-dataset/raw\0_Normal\normal_056.jpeg,dataset/masks\0_Normal\normal_056.png,Dark,Normal
-dataset/raw\0_Normal\normal_024.jpg,dataset/masks\0_Normal\normal_024.png,Medium,Normal
-dataset/raw\0_Normal\normal_008.jpeg,dataset/masks\0_Normal\normal_008.png,Dark,Normal
-dataset/raw\0_Normal\normal_009.jpeg,dataset/masks\0_Normal\normal_009.png,Dark,Normal
+dataset/raw\1_Early_Psoriasis\early_37.jpeg,dataset/masks\1_Early_Psoriasis\early_37.png,Light,Early Psoriasis
+dataset/augmented/raw\1_Early_Psoriasis\early_37_aug_rot180.jpg,dataset/augmented/masks\1_Early_Psoriasis\early_37_aug_rot180.png,Light,Early Psoriasis
+dataset/augmented/raw\1_Early_Psoriasis\early_37_aug_rot90.jpg,dataset/augmented/masks\1_Early_Psoriasis\early_37_aug_rot90.png,Light,Early Psoriasis
+dataset/augmented/raw\1_Early_Psoriasis\early_37_aug_rotm90.jpg,dataset/augmented/masks\1_Early_Psoriasis\early_37_aug_rotm90.png,Light,Early Psoriasis
+dataset/augmented/raw\1_Early_Psoriasis\early_37_aug_shiftscalerot.jpg,dataset/augmented/masks\1_Early_Psoriasis\early_37_aug_shiftscalerot.png,Light,Early Psoriasis
+dataset/augmented/raw\1_Early_Psoriasis\early_37_aug_vflip.jpg,dataset/augmented/masks\1_Early_Psoriasis\early_37_aug_vflip.png,Light,Early Psoriasis
+dataset/augmented/raw\1_Early_Psoriasis\early_37_sim_dark.jpg,dataset/augmented/masks\1_Early_Psoriasis\early_37_sim_dark.png,Dark,Early Psoriasis
+dataset/augmented/raw\1_Early_Psoriasis\early_37_sim_dark_flip.jpg,dataset/augmented/masks\1_Early_Psoriasis\early_37_sim_dark_flip.png,Dark,Early Psoriasis
+dataset/augmented/raw\1_Early_Psoriasis\early_37_sim_medium.jpg,dataset/augmented/masks\1_Early_Psoriasis\early_37_sim_medium.png,Dark,Early Psoriasis
+dataset/augmented/raw\1_Early_Psoriasis\early_37_sim_medium_flip.jpg,dataset/augmented/masks\1_Early_Psoriasis\early_37_sim_medium_flip.png,Dark,Early Psoriasis
 dataset/raw\1_Early_Psoriasis\early_22.jpg,dataset/masks\1_Early_Psoriasis\early_22.png,Light,Early Psoriasis
-dataset/raw\2_Psoriasis\psoriasis_002.jpeg,dataset/masks\2_Psoriasis\psoriasis_002.png,Medium,Psoriasis
+dataset/augmented/raw\1_Early_Psoriasis\early_22_aug_blurcontrast.jpg,dataset/augmented/masks\1_Early_Psoriasis\early_22_aug_blurcontrast.png,Medium,Early Psoriasis
+dataset/augmented/raw\1_Early_Psoriasis\early_22_aug_hflip.jpg,dataset/augmented/masks\1_Early_Psoriasis\early_22_aug_hflip.png,Light,Early Psoriasis
+dataset/augmented/raw\1_Early_Psoriasis\early_22_aug_rot180.jpg,dataset/augmented/masks\1_Early_Psoriasis\early_22_aug_rot180.png,Light,Early Psoriasis
+dataset/augmented/raw\1_Early_Psoriasis\early_22_aug_shiftscalerot.jpg,dataset/augmented/masks\1_Early_Psoriasis\early_22_aug_shiftscalerot.png,Light,Early Psoriasis
+dataset/augmented/raw\1_Early_Psoriasis\early_22_aug_vflip.jpg,dataset/augmented/masks\1_Early_Psoriasis\early_22_aug_vflip.png,Light,Early Psoriasis
+dataset/augmented/raw\1_Early_Psoriasis\early_22_sim_dark.jpg,dataset/augmented/masks\1_Early_Psoriasis\early_22_sim_dark.png,Dark,Early Psoriasis
+dataset/augmented/raw\1_Early_Psoriasis\early_22_sim_dark_flip.jpg,dataset/augmented/masks\1_Early_Psoriasis\early_22_sim_dark_flip.png,Dark,Early Psoriasis
+dataset/augmented/raw\1_Early_Psoriasis\early_22_sim_medium.jpg,dataset/augmented/masks\1_Early_Psoriasis\early_22_sim_medium.png,Dark,Early Psoriasis
+dataset/augmented/raw\1_Early_Psoriasis\early_22_sim_medium_flip.jpg,dataset/augmented/masks\1_Early_Psoriasis\early_22_sim_medium_flip.png,Dark,Early Psoriasis
+dataset/raw\1_Early_Psoriasis\early_42.jpeg,dataset/masks\1_Early_Psoriasis\early_42.png,Medium,Early Psoriasis
+dataset/augmented/raw\1_Early_Psoriasis\early_42_aug_blurcontrast.jpg,dataset/augmented/masks\1_Early_Psoriasis\early_42_aug_blurcontrast.png,Medium,Early Psoriasis
+dataset/augmented/raw\1_Early_Psoriasis\early_42_aug_elastic.jpg,dataset/augmented/masks\1_Early_Psoriasis\early_42_aug_elastic.png,Medium,Early Psoriasis
+dataset/augmented/raw\1_Early_Psoriasis\early_42_aug_rot180.jpg,dataset/augmented/masks\1_Early_Psoriasis\early_42_aug_rot180.png,Medium,Early Psoriasis
+dataset/augmented/raw\1_Early_Psoriasis\early_42_aug_shiftscalerot.jpg,dataset/augmented/masks\1_Early_Psoriasis\early_42_aug_shiftscalerot.png,Dark,Early Psoriasis
+dataset/augmented/raw\1_Early_Psoriasis\early_42_aug_vflip.jpg,dataset/augmented/masks\1_Early_Psoriasis\early_42_aug_vflip.png,Medium,Early Psoriasis
+dataset/augmented/raw\1_Early_Psoriasis\early_42_sim_dark.jpg,dataset/augmented/masks\1_Early_Psoriasis\early_42_sim_dark.png,Dark,Early Psoriasis
+dataset/augmented/raw\1_Early_Psoriasis\early_42_sim_dark_flip.jpg,dataset/augmented/masks\1_Early_Psoriasis\early_42_sim_dark_flip.png,Dark,Early Psoriasis
+dataset/augmented/raw\1_Early_Psoriasis\early_42_sim_medium.jpg,dataset/augmented/masks\1_Early_Psoriasis\early_42_sim_medium.png,Dark,Early Psoriasis
+dataset/augmented/raw\1_Early_Psoriasis\early_42_sim_medium_flip.jpg,dataset/augmented/masks\1_Early_Psoriasis\early_42_sim_medium_flip.png,Dark,Early Psoriasis
+dataset/raw\1_Early_Psoriasis\early_34.jpeg,dataset/masks\1_Early_Psoriasis\early_34.png,Dark,Early Psoriasis
+dataset/augmented/raw\1_Early_Psoriasis\early_34_aug_blurcontrast.jpg,dataset/augmented/masks\1_Early_Psoriasis\early_34_aug_blurcontrast.png,Dark,Early Psoriasis
+dataset/augmented/raw\1_Early_Psoriasis\early_34_aug_hflip.jpg,dataset/augmented/masks\1_Early_Psoriasis\early_34_aug_hflip.png,Dark,Early Psoriasis
+dataset/augmented/raw\1_Early_Psoriasis\early_34_aug_rot180.jpg,dataset/augmented/masks\1_Early_Psoriasis\early_34_aug_rot180.png,Dark,Early Psoriasis
+dataset/augmented/raw\1_Early_Psoriasis\early_34_aug_rot90.jpg,dataset/augmented/masks\1_Early_Psoriasis\early_34_aug_rot90.png,Dark,Early Psoriasis
+dataset/augmented/raw\1_Early_Psoriasis\early_34_aug_shiftscalerot.jpg,dataset/augmented/masks\1_Early_Psoriasis\early_34_aug_shiftscalerot.png,Dark,Early Psoriasis
+dataset/augmented/raw\1_Early_Psoriasis\early_34_sim_dark.jpg,dataset/augmented/masks\1_Early_Psoriasis\early_34_sim_dark.png,Dark,Early Psoriasis
+dataset/augmented/raw\1_Early_Psoriasis\early_34_sim_dark_flip.jpg,dataset/augmented/masks\1_Early_Psoriasis\early_34_sim_dark_flip.png,Dark,Early Psoriasis
+dataset/augmented/raw\1_Early_Psoriasis\early_34_sim_medium.jpg,dataset/augmented/masks\1_Early_Psoriasis\early_34_sim_medium.png,Dark,Early Psoriasis
+dataset/augmented/raw\1_Early_Psoriasis\early_34_sim_medium_flip.jpg,dataset/augmented/masks\1_Early_Psoriasis\early_34_sim_medium_flip.png,Dark,Early Psoriasis
+dataset/raw\1_Early_Psoriasis\early_20.jpg,dataset/masks\1_Early_Psoriasis\early_20.png,Medium,Early Psoriasis
+dataset/augmented/raw\1_Early_Psoriasis\early_20_aug_elastic.jpg,dataset/augmented/masks\1_Early_Psoriasis\early_20_aug_elastic.png,Medium,Early Psoriasis
+dataset/augmented/raw\1_Early_Psoriasis\early_20_aug_hflip.jpg,dataset/augmented/masks\1_Early_Psoriasis\early_20_aug_hflip.png,Medium,Early Psoriasis
+dataset/augmented/raw\1_Early_Psoriasis\early_20_aug_rot180.jpg,dataset/augmented/masks\1_Early_Psoriasis\early_20_aug_rot180.png,Medium,Early Psoriasis
+dataset/augmented/raw\1_Early_Psoriasis\early_20_aug_rotm90.jpg,dataset/augmented/masks\1_Early_Psoriasis\early_20_aug_rotm90.png,Medium,Early Psoriasis
+dataset/augmented/raw\1_Early_Psoriasis\early_20_aug_shiftscalerot.jpg,dataset/augmented/masks\1_Early_Psoriasis\early_20_aug_shiftscalerot.png,Medium,Early Psoriasis
+dataset/augmented/raw\1_Early_Psoriasis\early_20_sim_dark.jpg,dataset/augmented/masks\1_Early_Psoriasis\early_20_sim_dark.png,Dark,Early Psoriasis
+dataset/augmented/raw\1_Early_Psoriasis\early_20_sim_dark_flip.jpg,dataset/augmented/masks\1_Early_Psoriasis\early_20_sim_dark_flip.png,Dark,Early Psoriasis
+dataset/augmented/raw\1_Early_Psoriasis\early_20_sim_medium.jpg,dataset/augmented/masks\1_Early_Psoriasis\early_20_sim_medium.png,Dark,Early Psoriasis
+dataset/augmented/raw\1_Early_Psoriasis\early_20_sim_medium_flip.jpg,dataset/augmented/masks\1_Early_Psoriasis\early_20_sim_medium_flip.png,Dark,Early Psoriasis
+dataset/raw\1_Early_Psoriasis\early_63.jpg,dataset/masks\1_Early_Psoriasis\early_63.png,Dark,Early Psoriasis
+dataset/augmented/raw\1_Early_Psoriasis\early_63_aug_elastic.jpg,dataset/augmented/masks\1_Early_Psoriasis\early_63_aug_elastic.png,Dark,Early Psoriasis
+dataset/augmented/raw\1_Early_Psoriasis\early_63_aug_hflip.jpg,dataset/augmented/masks\1_Early_Psoriasis\early_63_aug_hflip.png,Dark,Early Psoriasis
+dataset/augmented/raw\1_Early_Psoriasis\early_63_aug_rot180.jpg,dataset/augmented/masks\1_Early_Psoriasis\early_63_aug_rot180.png,Dark,Early Psoriasis
+dataset/augmented/raw\1_Early_Psoriasis\early_63_aug_rotm90.jpg,dataset/augmented/masks\1_Early_Psoriasis\early_63_aug_rotm90.png,Dark,Early Psoriasis
+dataset/augmented/raw\1_Early_Psoriasis\early_63_aug_vflip.jpg,dataset/augmented/masks\1_Early_Psoriasis\early_63_aug_vflip.png,Dark,Early Psoriasis
+dataset/augmented/raw\1_Early_Psoriasis\early_63_sim_dark.jpg,dataset/augmented/masks\1_Early_Psoriasis\early_63_sim_dark.png,Light,Early Psoriasis
+dataset/augmented/raw\1_Early_Psoriasis\early_63_sim_dark_flip.jpg,dataset/augmented/masks\1_Early_Psoriasis\early_63_sim_dark_flip.png,Light,Early Psoriasis
+dataset/augmented/raw\1_Early_Psoriasis\early_63_sim_medium.jpg,dataset/augmented/masks\1_Early_Psoriasis\early_63_sim_medium.png,Dark,Early Psoriasis
+dataset/augmented/raw\1_Early_Psoriasis\early_63_sim_medium_flip.jpg,dataset/augmented/masks\1_Early_Psoriasis\early_63_sim_medium_flip.png,Dark,Early Psoriasis
+dataset/raw\1_Early_Psoriasis\early_58.jpg,dataset/masks\1_Early_Psoriasis\early_58.png,Dark,Early Psoriasis
+dataset/augmented/raw\1_Early_Psoriasis\early_58_aug_blurcontrast.jpg,dataset/augmented/masks\1_Early_Psoriasis\early_58_aug_blurcontrast.png,Dark,Early Psoriasis
+dataset/augmented/raw\1_Early_Psoriasis\early_58_aug_hflip.jpg,dataset/augmented/masks\1_Early_Psoriasis\early_58_aug_hflip.png,Dark,Early Psoriasis
+dataset/augmented/raw\1_Early_Psoriasis\early_58_aug_rot180.jpg,dataset/augmented/masks\1_Early_Psoriasis\early_58_aug_rot180.png,Dark,Early Psoriasis
+dataset/augmented/raw\1_Early_Psoriasis\early_58_aug_rot90.jpg,dataset/augmented/masks\1_Early_Psoriasis\early_58_aug_rot90.png,Dark,Early Psoriasis
+dataset/augmented/raw\1_Early_Psoriasis\early_58_aug_vflip.jpg,dataset/augmented/masks\1_Early_Psoriasis\early_58_aug_vflip.png,Dark,Early Psoriasis
+dataset/augmented/raw\1_Early_Psoriasis\early_58_sim_dark.jpg,dataset/augmented/masks\1_Early_Psoriasis\early_58_sim_dark.png,Dark,Early Psoriasis
+dataset/augmented/raw\1_Early_Psoriasis\early_58_sim_dark_flip.jpg,dataset/augmented/masks\1_Early_Psoriasis\early_58_sim_dark_flip.png,Dark,Early Psoriasis
+dataset/augmented/raw\1_Early_Psoriasis\early_58_sim_medium.jpg,dataset/augmented/masks\1_Early_Psoriasis\early_58_sim_medium.png,Dark,Early Psoriasis
+dataset/augmented/raw\1_Early_Psoriasis\early_58_sim_medium_flip.jpg,dataset/augmented/masks\1_Early_Psoriasis\early_58_sim_medium_flip.png,Dark,Early Psoriasis
+dataset/raw\1_Early_Psoriasis\early_52.jpg,dataset/masks\1_Early_Psoriasis\early_52.png,Light,Early Psoriasis
+dataset/augmented/raw\1_Early_Psoriasis\early_52_aug_blurcontrast.jpg,dataset/augmented/masks\1_Early_Psoriasis\early_52_aug_blurcontrast.png,Light,Early Psoriasis
+dataset/augmented/raw\1_Early_Psoriasis\early_52_aug_elastic.jpg,dataset/augmented/masks\1_Early_Psoriasis\early_52_aug_elastic.png,Light,Early Psoriasis
+dataset/augmented/raw\1_Early_Psoriasis\early_52_aug_hflip.jpg,dataset/augmented/masks\1_Early_Psoriasis\early_52_aug_hflip.png,Light,Early Psoriasis
+dataset/augmented/raw\1_Early_Psoriasis\early_52_aug_rot90.jpg,dataset/augmented/masks\1_Early_Psoriasis\early_52_aug_rot90.png,Light,Early Psoriasis
+dataset/augmented/raw\1_Early_Psoriasis\early_52_aug_rotm90.jpg,dataset/augmented/masks\1_Early_Psoriasis\early_52_aug_rotm90.png,Light,Early Psoriasis
+dataset/augmented/raw\1_Early_Psoriasis\early_52_sim_dark.jpg,dataset/augmented/masks\1_Early_Psoriasis\early_52_sim_dark.png,Dark,Early Psoriasis
+dataset/augmented/raw\1_Early_Psoriasis\early_52_sim_dark_flip.jpg,dataset/augmented/masks\1_Early_Psoriasis\early_52_sim_dark_flip.png,Dark,Early Psoriasis
+dataset/augmented/raw\1_Early_Psoriasis\early_52_sim_medium.jpg,dataset/augmented/masks\1_Early_Psoriasis\early_52_sim_medium.png,Light,Early Psoriasis
+dataset/augmented/raw\1_Early_Psoriasis\early_52_sim_medium_flip.jpg,dataset/augmented/masks\1_Early_Psoriasis\early_52_sim_medium_flip.png,Light,Early Psoriasis
+dataset/raw\1_Early_Psoriasis\early_40.jpeg,dataset/masks\1_Early_Psoriasis\early_40.png,Dark,Early Psoriasis
+dataset/augmented/raw\1_Early_Psoriasis\early_40_aug_hflip.jpg,dataset/augmented/masks\1_Early_Psoriasis\early_40_aug_hflip.png,Dark,Early Psoriasis
+dataset/augmented/raw\1_Early_Psoriasis\early_40_aug_rot90.jpg,dataset/augmented/masks\1_Early_Psoriasis\early_40_aug_rot90.png,Dark,Early Psoriasis
+dataset/augmented/raw\1_Early_Psoriasis\early_40_aug_rotm90.jpg,dataset/augmented/masks\1_Early_Psoriasis\early_40_aug_rotm90.png,Dark,Early Psoriasis
+dataset/augmented/raw\1_Early_Psoriasis\early_40_aug_shiftscalerot.jpg,dataset/augmented/masks\1_Early_Psoriasis\early_40_aug_shiftscalerot.png,Dark,Early Psoriasis
+dataset/augmented/raw\1_Early_Psoriasis\early_40_aug_vflip.jpg,dataset/augmented/masks\1_Early_Psoriasis\early_40_aug_vflip.png,Dark,Early Psoriasis
+dataset/augmented/raw\1_Early_Psoriasis\early_40_sim_dark.jpg,dataset/augmented/masks\1_Early_Psoriasis\early_40_sim_dark.png,Dark,Early Psoriasis
+dataset/augmented/raw\1_Early_Psoriasis\early_40_sim_dark_flip.jpg,dataset/augmented/masks\1_Early_Psoriasis\early_40_sim_dark_flip.png,Dark,Early Psoriasis
+dataset/augmented/raw\1_Early_Psoriasis\early_40_sim_medium.jpg,dataset/augmented/masks\1_Early_Psoriasis\early_40_sim_medium.png,Dark,Early Psoriasis
+dataset/augmented/raw\1_Early_Psoriasis\early_40_sim_medium_flip.jpg,dataset/augmented/masks\1_Early_Psoriasis\early_40_sim_medium_flip.png,Dark,Early Psoriasis
+dataset/raw\1_Early_Psoriasis\early_31.jpeg,dataset/masks\1_Early_Psoriasis\early_31.png,Dark,Early Psoriasis
+dataset/augmented/raw\1_Early_Psoriasis\early_31_aug_blurcontrast.jpg,dataset/augmented/masks\1_Early_Psoriasis\early_31_aug_blurcontrast.png,Medium,Early Psoriasis
+dataset/augmented/raw\1_Early_Psoriasis\early_31_aug_hflip.jpg,dataset/augmented/masks\1_Early_Psoriasis\early_31_aug_hflip.png,Dark,Early Psoriasis
+dataset/augmented/raw\1_Early_Psoriasis\early_31_aug_rot180.jpg,dataset/augmented/masks\1_Early_Psoriasis\early_31_aug_rot180.png,Dark,Early Psoriasis
+dataset/augmented/raw\1_Early_Psoriasis\early_31_aug_rot90.jpg,dataset/augmented/masks\1_Early_Psoriasis\early_31_aug_rot90.png,Dark,Early Psoriasis
+dataset/augmented/raw\1_Early_Psoriasis\early_31_aug_shiftscalerot.jpg,dataset/augmented/masks\1_Early_Psoriasis\early_31_aug_shiftscalerot.png,Dark,Early Psoriasis
+dataset/augmented/raw\1_Early_Psoriasis\early_31_sim_dark.jpg,dataset/augmented/masks\1_Early_Psoriasis\early_31_sim_dark.png,Dark,Early Psoriasis
+dataset/augmented/raw\1_Early_Psoriasis\early_31_sim_dark_flip.jpg,dataset/augmented/masks\1_Early_Psoriasis\early_31_sim_dark_flip.png,Dark,Early Psoriasis
+dataset/augmented/raw\1_Early_Psoriasis\early_31_sim_medium.jpg,dataset/augmented/masks\1_Early_Psoriasis\early_31_sim_medium.png,Dark,Early Psoriasis
+dataset/augmented/raw\1_Early_Psoriasis\early_31_sim_medium_flip.jpg,dataset/augmented/masks\1_Early_Psoriasis\early_31_sim_medium_flip.png,Dark,Early Psoriasis
 dataset/raw\0_Normal\normal_023.jpg,dataset/masks\0_Normal\normal_023.png,Medium,Normal
-dataset/raw\1_Early_Psoriasis\early_53.jpg,dataset/masks\1_Early_Psoriasis\early_53.png,Light,Early Psoriasis
-dataset/raw\2_Psoriasis\psoriasis_080.jpg,dataset/masks\2_Psoriasis\psoriasis_080.png,Dark,Psoriasis
-dataset/raw\2_Psoriasis\psoriasis_091.jpg,dataset/masks\2_Psoriasis\psoriasis_091.png,Dark,Psoriasis
-dataset/raw\2_Psoriasis\psoriasis_024.jpg,dataset/masks\2_Psoriasis\psoriasis_024.png,Light,Psoriasis
-dataset/raw\0_Normal\normal_027.jpg,dataset/masks\0_Normal\normal_027.png,Light,Normal
-dataset/raw\2_Psoriasis\psoriasis_039.jpeg,dataset/masks\2_Psoriasis\psoriasis_039.png,Dark,Psoriasis
-dataset/raw\0_Normal\normal_036.jpg,dataset/masks\0_Normal\normal_036.png,Dark,Normal
-dataset/raw\0_Normal\normal_058.jpeg,dataset/masks\0_Normal\normal_058.png,Dark,Normal
-dataset/raw\0_Normal\normal_063.png,dataset/masks\0_Normal\normal_063.png,Light,Normal
-dataset/raw\0_Normal\normal_071.png,dataset/masks\0_Normal\normal_071.png,Dark,Normal
-dataset/raw\2_Psoriasis\psoriasis_040.jpeg,dataset/masks\2_Psoriasis\psoriasis_040.png,Light,Psoriasis
+dataset/augmented/raw\0_Normal\normal_023_aug_rot180.jpg,dataset/augmented/masks\0_Normal\normal_023_aug_rot180.png,Medium,Normal
+dataset/augmented/raw\0_Normal\normal_023_aug_shiftscalerot.jpg,dataset/augmented/masks\0_Normal\normal_023_aug_shiftscalerot.png,Medium,Normal
+dataset/raw\0_Normal\normal_019.jpeg,dataset/masks\0_Normal\normal_019.png,Dark,Normal
+dataset/augmented/raw\0_Normal\normal_019_aug_elastic.jpg,dataset/augmented/masks\0_Normal\normal_019_aug_elastic.png,Dark,Normal
+dataset/augmented/raw\0_Normal\normal_019_aug_shiftscalerot.jpg,dataset/augmented/masks\0_Normal\normal_019_aug_shiftscalerot.png,Dark,Normal
+dataset/raw\0_Normal\normal_082.png,dataset/masks\0_Normal\normal_082.png,Light,Normal
+dataset/augmented/raw\0_Normal\normal_082_aug_blurcontrast.jpg,dataset/augmented/masks\0_Normal\normal_082_aug_blurcontrast.png,Light,Normal
+dataset/augmented/raw\0_Normal\normal_082_aug_vflip.jpg,dataset/augmented/masks\0_Normal\normal_082_aug_vflip.png,Light,Normal
+dataset/raw\0_Normal\normal_052.jpeg,dataset/masks\0_Normal\normal_052.png,Dark,Normal
+dataset/augmented/raw\0_Normal\normal_052_aug_blurcontrast.jpg,dataset/augmented/masks\0_Normal\normal_052_aug_blurcontrast.png,Medium,Normal
+dataset/augmented/raw\0_Normal\normal_052_aug_rotm90.jpg,dataset/augmented/masks\0_Normal\normal_052_aug_rotm90.png,Dark,Normal
+dataset/raw\0_Normal\normal_074.png,dataset/masks\0_Normal\normal_074.png,Light,Normal
+dataset/augmented/raw\0_Normal\normal_074_aug_hflip.jpg,dataset/augmented/masks\0_Normal\normal_074_aug_hflip.png,Light,Normal
+dataset/augmented/raw\0_Normal\normal_074_aug_rotm90.jpg,dataset/augmented/masks\0_Normal\normal_074_aug_rotm90.png,Light,Normal
+dataset/raw\0_Normal\normal_020.jpeg,dataset/masks\0_Normal\normal_020.png,Dark,Normal
+dataset/augmented/raw\0_Normal\normal_020_aug_elastic.jpg,dataset/augmented/masks\0_Normal\normal_020_aug_elastic.png,Dark,Normal
+dataset/augmented/raw\0_Normal\normal_020_aug_vflip.jpg,dataset/augmented/masks\0_Normal\normal_020_aug_vflip.png,Dark,Normal
 dataset/raw\0_Normal\normal_007.png,dataset/masks\0_Normal\normal_007.png,Light,Normal
+dataset/augmented/raw\0_Normal\normal_007_aug_elastic.jpg,dataset/augmented/masks\0_Normal\normal_007_aug_elastic.png,Light,Normal
+dataset/augmented/raw\0_Normal\normal_007_aug_shiftscalerot.jpg,dataset/augmented/masks\0_Normal\normal_007_aug_shiftscalerot.png,Light,Normal
+dataset/raw\0_Normal\normal_031.jpg,dataset/masks\0_Normal\normal_031.png,Medium,Normal
+dataset/augmented/raw\0_Normal\normal_031_aug_blurcontrast.jpg,dataset/augmented/masks\0_Normal\normal_031_aug_blurcontrast.png,Medium,Normal
+dataset/augmented/raw\0_Normal\normal_031_aug_vflip.jpg,dataset/augmented/masks\0_Normal\normal_031_aug_vflip.png,Medium,Normal
+dataset/raw\0_Normal\normal_024.jpg,dataset/masks\0_Normal\normal_024.png,Medium,Normal
+dataset/augmented/raw\0_Normal\normal_024_aug_elastic.jpg,dataset/augmented/masks\0_Normal\normal_024_aug_elastic.png,Medium,Normal
+dataset/augmented/raw\0_Normal\normal_024_aug_shiftscalerot.jpg,dataset/augmented/masks\0_Normal\normal_024_aug_shiftscalerot.png,Medium,Normal
+dataset/raw\0_Normal\normal_001.jpg,dataset/masks\0_Normal\normal_001.png,Medium,Normal
+dataset/augmented/raw\0_Normal\normal_001_aug_elastic.jpg,dataset/augmented/masks\0_Normal\normal_001_aug_elastic.png,Medium,Normal
+dataset/augmented/raw\0_Normal\normal_001_aug_vflip.jpg,dataset/augmented/masks\0_Normal\normal_001_aug_vflip.png,Medium,Normal
+dataset/raw\0_Normal\normal_072.png,dataset/masks\0_Normal\normal_072.png,Medium,Normal
+dataset/augmented/raw\0_Normal\normal_072_aug_elastic.jpg,dataset/augmented/masks\0_Normal\normal_072_aug_elastic.png,Medium,Normal
+dataset/augmented/raw\0_Normal\normal_072_aug_vflip.jpg,dataset/augmented/masks\0_Normal\normal_072_aug_vflip.png,Medium,Normal
+dataset/raw\0_Normal\normal_069.png,dataset/masks\0_Normal\normal_069.png,Medium,Normal
+dataset/augmented/raw\0_Normal\normal_069_aug_hflip.jpg,dataset/augmented/masks\0_Normal\normal_069_aug_hflip.png,Medium,Normal
+dataset/augmented/raw\0_Normal\normal_069_aug_rot180.jpg,dataset/augmented/masks\0_Normal\normal_069_aug_rot180.png,Medium,Normal
+dataset/raw\0_Normal\normal_063.png,dataset/masks\0_Normal\normal_063.png,Light,Normal
+dataset/augmented/raw\0_Normal\normal_063_aug_rot90.jpg,dataset/augmented/masks\0_Normal\normal_063_aug_rot90.png,Light,Normal
+dataset/augmented/raw\0_Normal\normal_063_aug_shiftscalerot.jpg,dataset/augmented/masks\0_Normal\normal_063_aug_shiftscalerot.png,Light,Normal
+dataset/raw\0_Normal\normal_039.jpg,dataset/masks\0_Normal\normal_039.png,Light,Normal
+dataset/augmented/raw\0_Normal\normal_039_aug_shiftscalerot.jpg,dataset/augmented/masks\0_Normal\normal_039_aug_shiftscalerot.png,Light,Normal
+dataset/augmented/raw\0_Normal\normal_039_aug_vflip.jpg,dataset/augmented/masks\0_Normal\normal_039_aug_vflip.png,Light,Normal
+dataset/raw\0_Normal\normal_083.png,dataset/masks\0_Normal\normal_083.png,Dark,Normal
+dataset/raw\0_Normal\normal_033.jpg,dataset/masks\0_Normal\normal_033.png,Light,Normal
+dataset/augmented/raw\0_Normal\normal_033_aug_rotm90.jpg,dataset/augmented/masks\0_Normal\normal_033_aug_rotm90.png,Light,Normal
+dataset/augmented/raw\0_Normal\normal_033_aug_vflip.jpg,dataset/augmented/masks\0_Normal\normal_033_aug_vflip.png,Light,Normal
+dataset/raw\0_Normal\normal_080.png,dataset/masks\0_Normal\normal_080.png,Medium,Normal
+dataset/augmented/raw\0_Normal\normal_080_aug_rot180.jpg,dataset/augmented/masks\0_Normal\normal_080_aug_rot180.png,Medium,Normal
+dataset/augmented/raw\0_Normal\normal_080_aug_vflip.jpg,dataset/augmented/masks\0_Normal\normal_080_aug_vflip.png,Medium,Normal
+dataset/raw\0_Normal\normal_062.png,dataset/masks\0_Normal\normal_062.png,Dark,Normal
+dataset/augmented/raw\0_Normal\normal_062_aug_rot90.jpg,dataset/augmented/masks\0_Normal\normal_062_aug_rot90.png,Dark,Normal
+dataset/augmented/raw\0_Normal\normal_062_aug_shiftscalerot.jpg,dataset/augmented/masks\0_Normal\normal_062_aug_shiftscalerot.png,Dark,Normal
+dataset/raw\0_Normal\normal_043.jpg,dataset/masks\0_Normal\normal_043.png,Dark,Normal
+dataset/augmented/raw\0_Normal\normal_043_aug_shiftscalerot.jpg,dataset/augmented/masks\0_Normal\normal_043_aug_shiftscalerot.png,Dark,Normal
+dataset/augmented/raw\0_Normal\normal_043_aug_vflip.jpg,dataset/augmented/masks\0_Normal\normal_043_aug_vflip.png,Dark,Normal
+dataset/raw\0_Normal\normal_086.png,dataset/masks\0_Normal\normal_086.png,Light,Normal
+dataset/augmented/raw\0_Normal\normal_086_aug_hflip.jpg,dataset/augmented/masks\0_Normal\normal_086_aug_hflip.png,Light,Normal
+dataset/augmented/raw\0_Normal\normal_086_aug_vflip.jpg,dataset/augmented/masks\0_Normal\normal_086_aug_vflip.png,Light,Normal
+dataset/raw\0_Normal\normal_058.jpeg,dataset/masks\0_Normal\normal_058.png,Dark,Normal
+dataset/augmented/raw\0_Normal\normal_058_aug_rot180.jpg,dataset/augmented/masks\0_Normal\normal_058_aug_rot180.png,Dark,Normal
+dataset/augmented/raw\0_Normal\normal_058_aug_shiftscalerot.jpg,dataset/augmented/masks\0_Normal\normal_058_aug_shiftscalerot.png,Dark,Normal
 dataset/raw\0_Normal\normal_029.jpg,dataset/masks\0_Normal\normal_029.png,Medium,Normal
-dataset/raw\2_Psoriasis\psoriasis_014.jpg,dataset/masks\2_Psoriasis\psoriasis_014.png,Light,Psoriasis
+dataset/augmented/raw\0_Normal\normal_029_aug_elastic.jpg,dataset/augmented/masks\0_Normal\normal_029_aug_elastic.png,Medium,Normal
+dataset/augmented/raw\0_Normal\normal_029_aug_hflip.jpg,dataset/augmented/masks\0_Normal\normal_029_aug_hflip.png,Medium,Normal
+dataset/raw\0_Normal\normal_053.jpeg,dataset/masks\0_Normal\normal_053.png,Dark,Normal
+dataset/augmented/raw\0_Normal\normal_053_aug_blurcontrast.jpg,dataset/augmented/masks\0_Normal\normal_053_aug_blurcontrast.png,Dark,Normal
+dataset/augmented/raw\0_Normal\normal_053_aug_rotm90.jpg,dataset/augmented/masks\0_Normal\normal_053_aug_rotm90.png,Dark,Normal
+dataset/raw\0_Normal\normal_002.jpg,dataset/masks\0_Normal\normal_002.png,Light,Normal
+dataset/augmented/raw\0_Normal\normal_002_aug_rotm90.jpg,dataset/augmented/masks\0_Normal\normal_002_aug_rotm90.png,Light,Normal
+dataset/augmented/raw\0_Normal\normal_002_aug_shiftscalerot.jpg,dataset/augmented/masks\0_Normal\normal_002_aug_shiftscalerot.png,Light,Normal
+dataset/raw\0_Normal\normal_025.jpg,dataset/masks\0_Normal\normal_025.png,Light,Normal
+dataset/augmented/raw\0_Normal\normal_025_aug_rot90.jpg,dataset/augmented/masks\0_Normal\normal_025_aug_rot90.png,Light,Normal
+dataset/augmented/raw\0_Normal\normal_025_aug_rotm90.jpg,dataset/augmented/masks\0_Normal\normal_025_aug_rotm90.png,Light,Normal
+dataset/raw\0_Normal\normal_051.jpeg,dataset/masks\0_Normal\normal_051.png,Dark,Normal
+dataset/augmented/raw\0_Normal\normal_051_aug_elastic.jpg,dataset/augmented/masks\0_Normal\normal_051_aug_elastic.png,Dark,Normal
+dataset/augmented/raw\0_Normal\normal_051_aug_vflip.jpg,dataset/augmented/masks\0_Normal\normal_051_aug_vflip.png,Dark,Normal
+dataset/raw\0_Normal\normal_064.png,dataset/masks\0_Normal\normal_064.png,Medium,Normal
+dataset/augmented/raw\0_Normal\normal_064_aug_hflip.jpg,dataset/augmented/masks\0_Normal\normal_064_aug_hflip.png,Medium,Normal
+dataset/augmented/raw\0_Normal\normal_064_aug_vflip.jpg,dataset/augmented/masks\0_Normal\normal_064_aug_vflip.png,Medium,Normal
+dataset/raw\0_Normal\normal_034.jpg,dataset/masks\0_Normal\normal_034.png,Light,Normal
+dataset/augmented/raw\0_Normal\normal_034_aug_elastic.jpg,dataset/augmented/masks\0_Normal\normal_034_aug_elastic.png,Light,Normal
+dataset/augmented/raw\0_Normal\normal_034_aug_vflip.jpg,dataset/augmented/masks\0_Normal\normal_034_aug_vflip.png,Light,Normal
+dataset/raw\0_Normal\normal_076.png,dataset/masks\0_Normal\normal_076.png,Light,Normal
+dataset/augmented/raw\0_Normal\normal_076_aug_blurcontrast.jpg,dataset/augmented/masks\0_Normal\normal_076_aug_blurcontrast.png,Light,Normal
+dataset/augmented/raw\0_Normal\normal_076_aug_hflip.jpg,dataset/augmented/masks\0_Normal\normal_076_aug_hflip.png,Light,Normal
+dataset/raw\0_Normal\normal_008.jpeg,dataset/masks\0_Normal\normal_008.png,Dark,Normal
+dataset/augmented/raw\0_Normal\normal_008_aug_hflip.jpg,dataset/augmented/masks\0_Normal\normal_008_aug_hflip.png,Dark,Normal
+dataset/augmented/raw\0_Normal\normal_008_aug_shiftscalerot.jpg,dataset/augmented/masks\0_Normal\normal_008_aug_shiftscalerot.png,Dark,Normal
+dataset/raw\0_Normal\normal_012.jpeg,dataset/masks\0_Normal\normal_012.png,Medium,Normal
+dataset/augmented/raw\0_Normal\normal_012_aug_rotm90.jpg,dataset/augmented/masks\0_Normal\normal_012_aug_rotm90.png,Medium,Normal
+dataset/augmented/raw\0_Normal\normal_012_aug_shiftscalerot.jpg,dataset/augmented/masks\0_Normal\normal_012_aug_shiftscalerot.png,Medium,Normal
+dataset/raw\0_Normal\normal_040.jpg,dataset/masks\0_Normal\normal_040.png,Dark,Normal
+dataset/augmented/raw\0_Normal\normal_040_aug_hflip.jpg,dataset/augmented/masks\0_Normal\normal_040_aug_hflip.png,Dark,Normal
+dataset/augmented/raw\0_Normal\normal_040_aug_shiftscalerot.jpg,dataset/augmented/masks\0_Normal\normal_040_aug_shiftscalerot.png,Dark,Normal
+dataset/raw\0_Normal\normal_028.jpg,dataset/masks\0_Normal\normal_028.png,Medium,Normal
+dataset/augmented/raw\0_Normal\normal_028_aug_hflip.jpg,dataset/augmented/masks\0_Normal\normal_028_aug_hflip.png,Medium,Normal
+dataset/augmented/raw\0_Normal\normal_028_aug_rot180.jpg,dataset/augmented/masks\0_Normal\normal_028_aug_rot180.png,Medium,Normal
+dataset/raw\0_Normal\normal_061.png,dataset/masks\0_Normal\normal_061.png,Medium,Normal
+dataset/augmented/raw\0_Normal\normal_061_aug_rot90.jpg,dataset/augmented/masks\0_Normal\normal_061_aug_rot90.png,Medium,Normal
+dataset/augmented/raw\0_Normal\normal_061_aug_shiftscalerot.jpg,dataset/augmented/masks\0_Normal\normal_061_aug_shiftscalerot.png,Medium,Normal
+dataset/raw\2_Psoriasis\psoriasis_012.jpg,dataset/masks\2_Psoriasis\psoriasis_012.png,Light,Psoriasis
+dataset/augmented/raw\2_Psoriasis\psoriasis_012_aug_hflip.jpg,dataset/augmented/masks\2_Psoriasis\psoriasis_012_aug_hflip.png,Light,Psoriasis
+dataset/augmented/raw\2_Psoriasis\psoriasis_012_aug_shiftscalerot.jpg,dataset/augmented/masks\2_Psoriasis\psoriasis_012_aug_shiftscalerot.png,Light,Psoriasis
+dataset/augmented/raw\2_Psoriasis\psoriasis_012_aug_vflip.jpg,dataset/augmented/masks\2_Psoriasis\psoriasis_012_aug_vflip.png,Light,Psoriasis
+dataset/augmented/raw\2_Psoriasis\psoriasis_012_sim_dark.jpg,dataset/augmented/masks\2_Psoriasis\psoriasis_012_sim_dark.png,Dark,Psoriasis
+dataset/augmented/raw\2_Psoriasis\psoriasis_012_sim_dark_flip.jpg,dataset/augmented/masks\2_Psoriasis\psoriasis_012_sim_dark_flip.png,Dark,Psoriasis
+dataset/augmented/raw\2_Psoriasis\psoriasis_012_sim_medium.jpg,dataset/augmented/masks\2_Psoriasis\psoriasis_012_sim_medium.png,Dark,Psoriasis
+dataset/augmented/raw\2_Psoriasis\psoriasis_012_sim_medium_flip.jpg,dataset/augmented/masks\2_Psoriasis\psoriasis_012_sim_medium_flip.png,Dark,Psoriasis
+dataset/raw\2_Psoriasis\psoriasis_037.jpeg,dataset/masks\2_Psoriasis\psoriasis_037.png,Light,Psoriasis
+dataset/augmented/raw\2_Psoriasis\psoriasis_037_aug_elastic.jpg,dataset/augmented/masks\2_Psoriasis\psoriasis_037_aug_elastic.png,Light,Psoriasis
+dataset/augmented/raw\2_Psoriasis\psoriasis_037_aug_hflip.jpg,dataset/augmented/masks\2_Psoriasis\psoriasis_037_aug_hflip.png,Light,Psoriasis
+dataset/augmented/raw\2_Psoriasis\psoriasis_037_aug_shiftscalerot.jpg,dataset/augmented/masks\2_Psoriasis\psoriasis_037_aug_shiftscalerot.png,Light,Psoriasis
+dataset/augmented/raw\2_Psoriasis\psoriasis_037_sim_dark.jpg,dataset/augmented/masks\2_Psoriasis\psoriasis_037_sim_dark.png,Dark,Psoriasis
+dataset/augmented/raw\2_Psoriasis\psoriasis_037_sim_dark_flip.jpg,dataset/augmented/masks\2_Psoriasis\psoriasis_037_sim_dark_flip.png,Dark,Psoriasis
+dataset/augmented/raw\2_Psoriasis\psoriasis_037_sim_medium.jpg,dataset/augmented/masks\2_Psoriasis\psoriasis_037_sim_medium.png,Dark,Psoriasis
+dataset/augmented/raw\2_Psoriasis\psoriasis_037_sim_medium_flip.jpg,dataset/augmented/masks\2_Psoriasis\psoriasis_037_sim_medium_flip.png,Dark,Psoriasis
+dataset/raw\2_Psoriasis\psoriasis_025.jpg,dataset/masks\2_Psoriasis\psoriasis_025.png,Light,Psoriasis
+dataset/augmented/raw\2_Psoriasis\psoriasis_025_aug_blurcontrast.jpg,dataset/augmented/masks\2_Psoriasis\psoriasis_025_aug_blurcontrast.png,Light,Psoriasis
+dataset/augmented/raw\2_Psoriasis\psoriasis_025_aug_rot180.jpg,dataset/augmented/masks\2_Psoriasis\psoriasis_025_aug_rot180.png,Light,Psoriasis
+dataset/augmented/raw\2_Psoriasis\psoriasis_025_aug_rotm90.jpg,dataset/augmented/masks\2_Psoriasis\psoriasis_025_aug_rotm90.png,Light,Psoriasis
+dataset/augmented/raw\2_Psoriasis\psoriasis_025_sim_dark.jpg,dataset/augmented/masks\2_Psoriasis\psoriasis_025_sim_dark.png,Dark,Psoriasis
+dataset/augmented/raw\2_Psoriasis\psoriasis_025_sim_dark_flip.jpg,dataset/augmented/masks\2_Psoriasis\psoriasis_025_sim_dark_flip.png,Dark,Psoriasis
+dataset/augmented/raw\2_Psoriasis\psoriasis_025_sim_medium.jpg,dataset/augmented/masks\2_Psoriasis\psoriasis_025_sim_medium.png,Dark,Psoriasis
+dataset/augmented/raw\2_Psoriasis\psoriasis_025_sim_medium_flip.jpg,dataset/augmented/masks\2_Psoriasis\psoriasis_025_sim_medium_flip.png,Dark,Psoriasis
+dataset/raw\2_Psoriasis\psoriasis_010.jpg,dataset/masks\2_Psoriasis\psoriasis_010.png,Medium,Psoriasis
+dataset/augmented/raw\2_Psoriasis\psoriasis_010_aug_elastic.jpg,dataset/augmented/masks\2_Psoriasis\psoriasis_010_aug_elastic.png,Medium,Psoriasis
+dataset/augmented/raw\2_Psoriasis\psoriasis_010_aug_shiftscalerot.jpg,dataset/augmented/masks\2_Psoriasis\psoriasis_010_aug_shiftscalerot.png,Medium,Psoriasis
+dataset/augmented/raw\2_Psoriasis\psoriasis_010_aug_vflip.jpg,dataset/augmented/masks\2_Psoriasis\psoriasis_010_aug_vflip.png,Medium,Psoriasis
+dataset/augmented/raw\2_Psoriasis\psoriasis_010_sim_dark.jpg,dataset/augmented/masks\2_Psoriasis\psoriasis_010_sim_dark.png,Dark,Psoriasis
+dataset/augmented/raw\2_Psoriasis\psoriasis_010_sim_dark_flip.jpg,dataset/augmented/masks\2_Psoriasis\psoriasis_010_sim_dark_flip.png,Dark,Psoriasis
+dataset/augmented/raw\2_Psoriasis\psoriasis_010_sim_medium.jpg,dataset/augmented/masks\2_Psoriasis\psoriasis_010_sim_medium.png,Dark,Psoriasis
+dataset/augmented/raw\2_Psoriasis\psoriasis_010_sim_medium_flip.jpg,dataset/augmented/masks\2_Psoriasis\psoriasis_010_sim_medium_flip.png,Dark,Psoriasis
+dataset/raw\2_Psoriasis\psoriasis_007.jpeg,dataset/masks\2_Psoriasis\psoriasis_007.png,Medium,Psoriasis
+dataset/augmented/raw\2_Psoriasis\psoriasis_007_aug_blurcontrast.jpg,dataset/augmented/masks\2_Psoriasis\psoriasis_007_aug_blurcontrast.png,Medium,Psoriasis
+dataset/augmented/raw\2_Psoriasis\psoriasis_007_aug_rot90.jpg,dataset/augmented/masks\2_Psoriasis\psoriasis_007_aug_rot90.png,Medium,Psoriasis
+dataset/augmented/raw\2_Psoriasis\psoriasis_007_aug_shiftscalerot.jpg,dataset/augmented/masks\2_Psoriasis\psoriasis_007_aug_shiftscalerot.png,Medium,Psoriasis
+dataset/augmented/raw\2_Psoriasis\psoriasis_007_sim_dark.jpg,dataset/augmented/masks\2_Psoriasis\psoriasis_007_sim_dark.png,Dark,Psoriasis
+dataset/augmented/raw\2_Psoriasis\psoriasis_007_sim_dark_flip.jpg,dataset/augmented/masks\2_Psoriasis\psoriasis_007_sim_dark_flip.png,Dark,Psoriasis
+dataset/augmented/raw\2_Psoriasis\psoriasis_007_sim_medium.jpg,dataset/augmented/masks\2_Psoriasis\psoriasis_007_sim_medium.png,Dark,Psoriasis
+dataset/augmented/raw\2_Psoriasis\psoriasis_007_sim_medium_flip.jpg,dataset/augmented/masks\2_Psoriasis\psoriasis_007_sim_medium_flip.png,Dark,Psoriasis
+dataset/raw\2_Psoriasis\psoriasis_061.jpg,dataset/masks\2_Psoriasis\psoriasis_061.png,Dark,Psoriasis
+dataset/augmented/raw\2_Psoriasis\psoriasis_061_aug_hflip.jpg,dataset/augmented/masks\2_Psoriasis\psoriasis_061_aug_hflip.png,Dark,Psoriasis
+dataset/augmented/raw\2_Psoriasis\psoriasis_061_aug_shiftscalerot.jpg,dataset/augmented/masks\2_Psoriasis\psoriasis_061_aug_shiftscalerot.png,Dark,Psoriasis
+dataset/augmented/raw\2_Psoriasis\psoriasis_061_aug_vflip.jpg,dataset/augmented/masks\2_Psoriasis\psoriasis_061_aug_vflip.png,Dark,Psoriasis
+dataset/augmented/raw\2_Psoriasis\psoriasis_061_sim_dark.jpg,dataset/augmented/masks\2_Psoriasis\psoriasis_061_sim_dark.png,Dark,Psoriasis
+dataset/augmented/raw\2_Psoriasis\psoriasis_061_sim_dark_flip.jpg,dataset/augmented/masks\2_Psoriasis\psoriasis_061_sim_dark_flip.png,Dark,Psoriasis
+dataset/augmented/raw\2_Psoriasis\psoriasis_061_sim_medium.jpg,dataset/augmented/masks\2_Psoriasis\psoriasis_061_sim_medium.png,Dark,Psoriasis
+dataset/augmented/raw\2_Psoriasis\psoriasis_061_sim_medium_flip.jpg,dataset/augmented/masks\2_Psoriasis\psoriasis_061_sim_medium_flip.png,Dark,Psoriasis
+dataset/raw\2_Psoriasis\psoriasis_073.jpg,dataset/masks\2_Psoriasis\psoriasis_073.png,Dark,Psoriasis
+dataset/augmented/raw\2_Psoriasis\psoriasis_073_aug_hflip.jpg,dataset/augmented/masks\2_Psoriasis\psoriasis_073_aug_hflip.png,Dark,Psoriasis
+dataset/augmented/raw\2_Psoriasis\psoriasis_073_aug_rot180.jpg,dataset/augmented/masks\2_Psoriasis\psoriasis_073_aug_rot180.png,Dark,Psoriasis
+dataset/augmented/raw\2_Psoriasis\psoriasis_073_aug_rotm90.jpg,dataset/augmented/masks\2_Psoriasis\psoriasis_073_aug_rotm90.png,Dark,Psoriasis
+dataset/augmented/raw\2_Psoriasis\psoriasis_073_sim_dark.jpg,dataset/augmented/masks\2_Psoriasis\psoriasis_073_sim_dark.png,Dark,Psoriasis
+dataset/augmented/raw\2_Psoriasis\psoriasis_073_sim_dark_flip.jpg,dataset/augmented/masks\2_Psoriasis\psoriasis_073_sim_dark_flip.png,Dark,Psoriasis
+dataset/augmented/raw\2_Psoriasis\psoriasis_073_sim_medium.jpg,dataset/augmented/masks\2_Psoriasis\psoriasis_073_sim_medium.png,Dark,Psoriasis
+dataset/augmented/raw\2_Psoriasis\psoriasis_073_sim_medium_flip.jpg,dataset/augmented/masks\2_Psoriasis\psoriasis_073_sim_medium_flip.png,Dark,Psoriasis
+dataset/raw\2_Psoriasis\psoriasis_045.jpeg,dataset/masks\2_Psoriasis\psoriasis_045.png,Dark,Psoriasis
+dataset/augmented/raw\2_Psoriasis\psoriasis_045_aug_rot90.jpg,dataset/augmented/masks\2_Psoriasis\psoriasis_045_aug_rot90.png,Dark,Psoriasis
+dataset/augmented/raw\2_Psoriasis\psoriasis_045_aug_shiftscalerot.jpg,dataset/augmented/masks\2_Psoriasis\psoriasis_045_aug_shiftscalerot.png,Dark,Psoriasis
+dataset/augmented/raw\2_Psoriasis\psoriasis_045_aug_vflip.jpg,dataset/augmented/masks\2_Psoriasis\psoriasis_045_aug_vflip.png,Dark,Psoriasis
+dataset/augmented/raw\2_Psoriasis\psoriasis_045_sim_dark.jpg,dataset/augmented/masks\2_Psoriasis\psoriasis_045_sim_dark.png,Dark,Psoriasis
+dataset/augmented/raw\2_Psoriasis\psoriasis_045_sim_dark_flip.jpg,dataset/augmented/masks\2_Psoriasis\psoriasis_045_sim_dark_flip.png,Dark,Psoriasis
+dataset/augmented/raw\2_Psoriasis\psoriasis_045_sim_medium.jpg,dataset/augmented/masks\2_Psoriasis\psoriasis_045_sim_medium.png,Dark,Psoriasis
+dataset/augmented/raw\2_Psoriasis\psoriasis_045_sim_medium_flip.jpg,dataset/augmented/masks\2_Psoriasis\psoriasis_045_sim_medium_flip.png,Dark,Psoriasis
+dataset/raw\2_Psoriasis\psoriasis_038.jpeg,dataset/masks\2_Psoriasis\psoriasis_038.png,Light,Psoriasis
+dataset/augmented/raw\2_Psoriasis\psoriasis_038_aug_rot90.jpg,dataset/augmented/masks\2_Psoriasis\psoriasis_038_aug_rot90.png,Light,Psoriasis
+dataset/augmented/raw\2_Psoriasis\psoriasis_038_aug_rotm90.jpg,dataset/augmented/masks\2_Psoriasis\psoriasis_038_aug_rotm90.png,Light,Psoriasis
+dataset/augmented/raw\2_Psoriasis\psoriasis_038_aug_shiftscalerot.jpg,dataset/augmented/masks\2_Psoriasis\psoriasis_038_aug_shiftscalerot.png,Light,Psoriasis
+dataset/augmented/raw\2_Psoriasis\psoriasis_038_sim_dark.jpg,dataset/augmented/masks\2_Psoriasis\psoriasis_038_sim_dark.png,Dark,Psoriasis
+dataset/augmented/raw\2_Psoriasis\psoriasis_038_sim_dark_flip.jpg,dataset/augmented/masks\2_Psoriasis\psoriasis_038_sim_dark_flip.png,Dark,Psoriasis
+dataset/augmented/raw\2_Psoriasis\psoriasis_038_sim_medium.jpg,dataset/augmented/masks\2_Psoriasis\psoriasis_038_sim_medium.png,Dark,Psoriasis
+dataset/augmented/raw\2_Psoriasis\psoriasis_038_sim_medium_flip.jpg,dataset/augmented/masks\2_Psoriasis\psoriasis_038_sim_medium_flip.png,Dark,Psoriasis
+dataset/raw\2_Psoriasis\psoriasis_046.jpeg,dataset/masks\2_Psoriasis\psoriasis_046.png,Dark,Psoriasis
+dataset/augmented/raw\2_Psoriasis\psoriasis_046_aug_blurcontrast.jpg,dataset/augmented/masks\2_Psoriasis\psoriasis_046_aug_blurcontrast.png,Dark,Psoriasis
+dataset/augmented/raw\2_Psoriasis\psoriasis_046_aug_elastic.jpg,dataset/augmented/masks\2_Psoriasis\psoriasis_046_aug_elastic.png,Dark,Psoriasis
+dataset/augmented/raw\2_Psoriasis\psoriasis_046_aug_rot90.jpg,dataset/augmented/masks\2_Psoriasis\psoriasis_046_aug_rot90.png,Dark,Psoriasis
+dataset/augmented/raw\2_Psoriasis\psoriasis_046_sim_dark.jpg,dataset/augmented/masks\2_Psoriasis\psoriasis_046_sim_dark.png,Dark,Psoriasis
+dataset/augmented/raw\2_Psoriasis\psoriasis_046_sim_dark_flip.jpg,dataset/augmented/masks\2_Psoriasis\psoriasis_046_sim_dark_flip.png,Dark,Psoriasis
+dataset/augmented/raw\2_Psoriasis\psoriasis_046_sim_medium.jpg,dataset/augmented/masks\2_Psoriasis\psoriasis_046_sim_medium.png,Dark,Psoriasis
+dataset/augmented/raw\2_Psoriasis\psoriasis_046_sim_medium_flip.jpg,dataset/augmented/masks\2_Psoriasis\psoriasis_046_sim_medium_flip.png,Dark,Psoriasis
+dataset/raw\2_Psoriasis\psoriasis_074.jpg,dataset/masks\2_Psoriasis\psoriasis_074.png,Medium,Psoriasis
+dataset/augmented/raw\2_Psoriasis\psoriasis_074_aug_elastic.jpg,dataset/augmented/masks\2_Psoriasis\psoriasis_074_aug_elastic.png,Medium,Psoriasis
+dataset/augmented/raw\2_Psoriasis\psoriasis_074_aug_shiftscalerot.jpg,dataset/augmented/masks\2_Psoriasis\psoriasis_074_aug_shiftscalerot.png,Medium,Psoriasis
+dataset/augmented/raw\2_Psoriasis\psoriasis_074_aug_vflip.jpg,dataset/augmented/masks\2_Psoriasis\psoriasis_074_aug_vflip.png,Medium,Psoriasis
+dataset/augmented/raw\2_Psoriasis\psoriasis_074_sim_dark.jpg,dataset/augmented/masks\2_Psoriasis\psoriasis_074_sim_dark.png,Dark,Psoriasis
+dataset/augmented/raw\2_Psoriasis\psoriasis_074_sim_dark_flip.jpg,dataset/augmented/masks\2_Psoriasis\psoriasis_074_sim_dark_flip.png,Dark,Psoriasis
+dataset/augmented/raw\2_Psoriasis\psoriasis_074_sim_medium.jpg,dataset/augmented/masks\2_Psoriasis\psoriasis_074_sim_medium.png,Dark,Psoriasis
+dataset/augmented/raw\2_Psoriasis\psoriasis_074_sim_medium_flip.jpg,dataset/augmented/masks\2_Psoriasis\psoriasis_074_sim_medium_flip.png,Dark,Psoriasis
+dataset/raw\2_Psoriasis\psoriasis_059.jpg,dataset/masks\2_Psoriasis\psoriasis_059.png,Dark,Psoriasis
+dataset/augmented/raw\2_Psoriasis\psoriasis_059_aug_elastic.jpg,dataset/augmented/masks\2_Psoriasis\psoriasis_059_aug_elastic.png,Dark,Psoriasis
+dataset/augmented/raw\2_Psoriasis\psoriasis_059_aug_hflip.jpg,dataset/augmented/masks\2_Psoriasis\psoriasis_059_aug_hflip.png,Dark,Psoriasis
+dataset/augmented/raw\2_Psoriasis\psoriasis_059_aug_rotm90.jpg,dataset/augmented/masks\2_Psoriasis\psoriasis_059_aug_rotm90.png,Dark,Psoriasis
+dataset/augmented/raw\2_Psoriasis\psoriasis_059_sim_dark.jpg,dataset/augmented/masks\2_Psoriasis\psoriasis_059_sim_dark.png,Dark,Psoriasis
+dataset/augmented/raw\2_Psoriasis\psoriasis_059_sim_dark_flip.jpg,dataset/augmented/masks\2_Psoriasis\psoriasis_059_sim_dark_flip.png,Dark,Psoriasis
+dataset/augmented/raw\2_Psoriasis\psoriasis_059_sim_medium.jpg,dataset/augmented/masks\2_Psoriasis\psoriasis_059_sim_medium.png,Dark,Psoriasis
+dataset/augmented/raw\2_Psoriasis\psoriasis_059_sim_medium_flip.jpg,dataset/augmented/masks\2_Psoriasis\psoriasis_059_sim_medium_flip.png,Dark,Psoriasis
+dataset/raw\2_Psoriasis\psoriasis_033.jpg,dataset/masks\2_Psoriasis\psoriasis_033.png,Light,Psoriasis
+dataset/augmented/raw\2_Psoriasis\psoriasis_033_aug_elastic.jpg,dataset/augmented/masks\2_Psoriasis\psoriasis_033_aug_elastic.png,Light,Psoriasis
+dataset/augmented/raw\2_Psoriasis\psoriasis_033_aug_hflip.jpg,dataset/augmented/masks\2_Psoriasis\psoriasis_033_aug_hflip.png,Light,Psoriasis
+dataset/augmented/raw\2_Psoriasis\psoriasis_033_aug_rotm90.jpg,dataset/augmented/masks\2_Psoriasis\psoriasis_033_aug_rotm90.png,Light,Psoriasis
+dataset/augmented/raw\2_Psoriasis\psoriasis_033_sim_dark.jpg,dataset/augmented/masks\2_Psoriasis\psoriasis_033_sim_dark.png,Dark,Psoriasis
+dataset/augmented/raw\2_Psoriasis\psoriasis_033_sim_dark_flip.jpg,dataset/augmented/masks\2_Psoriasis\psoriasis_033_sim_dark_flip.png,Dark,Psoriasis
+dataset/augmented/raw\2_Psoriasis\psoriasis_033_sim_medium.jpg,dataset/augmented/masks\2_Psoriasis\psoriasis_033_sim_medium.png,Medium,Psoriasis
+dataset/augmented/raw\2_Psoriasis\psoriasis_033_sim_medium_flip.jpg,dataset/augmented/masks\2_Psoriasis\psoriasis_033_sim_medium_flip.png,Medium,Psoriasis

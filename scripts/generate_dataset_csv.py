@@ -23,6 +23,14 @@ FOLDER_TO_LABEL = {
 
 TRAIN_RATIO, VAL_RATIO = 0.7, 0.15
 
+# Raw photo counts per class (87/63/95) are all below this, so hitting it
+# requires pulling augmented copies of held-out source photos into test
+# too (grouped with their source - see below), not just raw originals.
+TEST_TARGET_PER_CLASS = 100
+# Never let the volume target eat more than this fraction of a class's
+# original photos, so train/val still have enough real photos to learn from.
+MAX_TEST_ORIGINAL_FRACTION = 0.5
+
 # scripts/augment_full.py names every augmented file "<source_stem>_aug_*"
 # or "<source_stem>_sim_*" - stripping at the first of these markers
 # recovers which original image an augmented file was derived from.
@@ -107,48 +115,67 @@ def main():
         print("\nNo original rows - nothing to write.")
         return
 
-    # Split ORIGINAL images first, before any augmented data is added.
+    # Split ORIGINAL images first, before any augmented data is added, and
+    # do it per-class (stratified) so every split has a predictable count
+    # per label instead of whatever a global shuffle happens to produce.
     # Augmented variants are near-duplicates of their source image (same
     # lesion, just flipped/rotated/recolored) - splitting the combined
     # pool would let near-duplicates of a val/test image leak into train,
     # inflating val/test accuracy without the model actually generalizing.
-    random.seed(42)
-    random.shuffle(orig_rows)
-
-    n = len(orig_rows)
-    n_train = max(1, int(n * TRAIN_RATIO))
-    n_val = max(1, int(n * VAL_RATIO)) if n > 2 else 0
-
-    splits = {
-        "train": orig_rows[:n_train],
-        "val": orig_rows[n_train:n_train + n_val],
-        "test": orig_rows[n_train + n_val:],
-    }
-
-    stem_to_split = {}
-    for split_name, split_rows in splits.items():
-        for row in split_rows:
-            stem_to_split[row["stem"]] = split_name
-
-    # Augmented rows only ever join the split their source image belongs
-    # to, and only train actually benefits from them.
-    aug_dropped = 0
-    aug_no_source = 0
+    # So every original is assigned to exactly one split first, and an
+    # augmented row only ever joins the split its source image is in.
+    aug_by_source = {}
     for row in aug_rows:
-        src = source_stem(row["stem"])
-        split_name = stem_to_split.get(src)
-        if split_name is None:
-            aug_no_source += 1
-            continue
-        if split_name != "train":
-            aug_dropped += 1
-            continue
-        splits["train"].append(row)
+        key = (row["label"], source_stem(row["stem"]))
+        aug_by_source.setdefault(key, []).append(row)
 
-    if aug_no_source:
-        print(f"\n{aug_no_source} augmented images had no matching source in dataset/raw - skipped")
-    print(f"{aug_dropped} augmented images derived from val/test sources were dropped "
-          f"(prevents train/val/test leakage)")
+    orig_by_label = {}
+    for row in orig_rows:
+        orig_by_label.setdefault(row["label"], []).append(row)
+
+    splits = {"train": [], "val": [], "test": []}
+    rng = random.Random(42)
+
+    print()
+    for label, class_rows in sorted(orig_by_label.items()):
+        rng.shuffle(class_rows)
+        n_class = len(class_rows)
+
+        # Greedily pull originals into test (bringing their augmented
+        # variants along) until the volume target is hit, capped so test
+        # can't eat more than half the class's real photos.
+        max_test_originals = max(1, int(n_class * MAX_TEST_ORIGINAL_FRACTION))
+        test_originals = []
+        test_total_images = 0
+        i = 0
+        while (i < n_class and i < max_test_originals
+               and test_total_images < TEST_TARGET_PER_CLASS):
+            row = class_rows[i]
+            key = (label, row["stem"])
+            test_originals.append(row)
+            test_total_images += 1 + len(aug_by_source.get(key, []))
+            i += 1
+
+        remaining = class_rows[i:]
+        n_val = max(1, int(round(n_class * VAL_RATIO))) if len(remaining) > 2 else 0
+        n_val = min(n_val, max(0, len(remaining) - 1))
+        val_originals = remaining[:n_val]
+        train_originals = remaining[n_val:]
+
+        for row in test_originals:
+            splits["test"].append(row)
+            splits["test"].extend(aug_by_source.get((label, row["stem"]), []))
+        for row in val_originals:
+            splits["val"].append(row)
+        for row in train_originals:
+            splits["train"].append(row)
+            splits["train"].extend(aug_by_source.get((label, row["stem"]), []))
+
+        print(f"{label:<20} originals={n_class:>4}  "
+              f"-> test {len(test_originals):>3} photos ({test_total_images:>3} incl. augmented), "
+              f"val {len(val_originals):>3} photos, "
+              f"train {len(train_originals):>3} photos "
+              f"({sum(1 + len(aug_by_source.get((label, r['stem']), [])) for r in train_originals):>4} incl. augmented)")
 
     os.makedirs(SPLITS_DIR, exist_ok=True)
     print()

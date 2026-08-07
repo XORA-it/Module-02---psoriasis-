@@ -1,27 +1,27 @@
 XORA Module 2 - Evaluation Summary
 ===================================
-Date: 2026-07-30
-Dataset: test set (37 images)
+Date: 2026-08-03
+Dataset: test set (304 images)
 
 SEGMENTATION (Attention U-Net):
-  Mean IoU:       0.7135
-  Mean Dice:      0.7759
-  Mean Precision: 0.7769
-  Mean Recall:    0.9108
+  Mean IoU:       0.6993
+  Mean Dice:      0.7687
+  Mean Precision: 0.7791
+  Mean Recall:    0.8687
 
 SEVERITY CLASSIFICATION (MobileNetV2):
-  Overall Accuracy: 75.7%
+  Overall Accuracy: 89.1%
   Normal F1: 1.00
-  Early Psoriasis F1: 0.31
-  Psoriasis F1: 0.67
+  Early Psoriasis F1: 0.83
+  Psoriasis F1: 0.85
 
 FAIRNESS (Per Skin Tone, all images):
-  Light  IoU: 0.6798  Dice: 0.7564  (N=13)
-  Medium IoU: 0.8013  Dice: 0.8244  (N=7)
-  Dark   IoU: 0.7031  Dice: 0.7708  (N=17)
+  Light  IoU: 0.6253  Dice: 0.6897  (N=74)
+  Medium IoU: 0.6052  Dice: 0.6543  (N=64)
+  Dark   IoU: 0.7687  Dice: 0.8480  (N=166)
 
-FAIRNESS (Per Skin Tone, disease-only, N=20):
-  Overall disease-only IoU: 0.6199  Dice: 0.7354
-  Light  IoU: 0.6046  Dice: 0.7292  (N=8)
-  Medium IoU: 0.8047  Dice: 0.8854  (N=2)
-  Dark   IoU: 0.5952  Dice: 0.7104  (N=10)
+FAIRNESS (Per Skin Tone, disease-only, N=204):
+  Overall disease-only IoU: 0.6794  Dice: 0.7828
+  Light  IoU: 0.5919  Dice: 0.7083  (N=41)
+  Medium IoU: 0.6197  Dice: 0.7362  (N=27)
+  Dark   IoU: 0.7177  Dice: 0.8145  (N=136)
