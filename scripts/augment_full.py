@@ -4,8 +4,27 @@ Full augmentation pipeline for the severity-classifier dataset.
 Reads dataset/raw/<class>/ + dataset/masks/<class>/, applies paired
 geometric augmentation (image and mask always get the identical
 spatial transform - same matrix/map for both) plus skin-tone
-simulation for Early Psoriasis and Psoriasis, and writes results to
-dataset/augmented/raw/<class>/ and dataset/augmented/masks/<class>/.
+simulation, and writes results to dataset/augmented/raw/<class>/ and
+dataset/augmented/masks/<class>/.
+
+Skin-tone simulation (balancing):
+    Every source image is ITA-classified (services.skin_tone_classifier,
+    the same measure used for the dataset CSV and fairness eval) into
+    Light/Medium/Dark, then simulated into the *other two* groups it
+    doesn't already belong to - so a mostly-Dark class stops getting
+    darker with every augmentation pass and instead grows its Light/
+    Medium representation, and vice versa. This applies to all three
+    classes (including Normal) so tone fairness isn't limited to the
+    disease classes. The L*-channel shift needed to land in a target
+    group is solved per-image from that image's own measured L/b
+    (see simulate_target_tone), not a flat multiplier guessed once for
+    a "typical" light-skin source - a flat factor calibrated on light
+    skin overshoots when applied to an already-dark image.
+
+GEOMETRIC_MULTIPLIER is set per class so that, combined with the (now
+class-uniform) 2 tone-sims x2 (sim + its hflip) = 4 tone images/photo,
+total post-augmentation volume per class ends up roughly balanced
+across classes instead of the disease classes drowning out Normal.
 
 Images with too few skin pixels (< 8%, the same YCrCb check used to
 reject non-skin uploads in services/pipeline_service.py) are skipped
@@ -19,9 +38,13 @@ scratch, so it always matches the current dataset/raw/.
 
 import os
 import shutil
+import sys
 
 import cv2
 import numpy as np
+
+sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from services.skin_tone_classifier import _get_skin_mask, classify_skin_tone
 
 RAW_DIR = "dataset/raw"
 MASKS_DIR = "dataset/masks"
@@ -31,12 +54,21 @@ OUT_MASKS_DIR = "dataset/augmented/masks"
 # keep in sync with services/pipeline_service.py's _SKIN_RATIO_THRESHOLD
 SKIN_RATIO_THRESHOLD = 0.08
 
+# Rebalanced so raw_count * (1 + multiplier + 4 tone-sims) lands in a
+# similar ballpark for every class (raw counts: Normal 87, Early 74,
+# Psoriasis 104 usable) - previously Normal had no tone-sim boost at
+# all and ended up with a third of Psoriasis's augmented volume.
 GEOMETRIC_MULTIPLIER = {
-    "0_Normal": 2,
-    "1_Early_Psoriasis": 5,
-    "2_Psoriasis": 3,
+    "0_Normal": 3,
+    "1_Early_Psoriasis": 4,
+    "2_Psoriasis": 2,
 }
-SIM_CLASSES = {"1_Early_Psoriasis", "2_Psoriasis"}
+
+SKIN_TONE_GROUPS = ("Light", "Medium", "Dark")
+# Target ITA (degrees) used as the "center" of each bucket when solving
+# for the L* shift - matches the thresholds in skin_tone_classifier.py
+# (Light > 41, 19 < Medium <= 41, Dark <= 19).
+TARGET_ITA_DEG = {"Light": 55.0, "Medium": 30.0, "Dark": 5.0}
 
 SEED = 42
 
@@ -141,12 +173,34 @@ GEOMETRIC_TRANSFORMS = [
 ]
 
 
-def simulate_skin_tone(image_bgr, l_factor):
+def simulate_target_tone(image_bgr, target_group):
+    """Shifts image_bgr's L* channel so its measured ITA lands near
+    TARGET_ITA_DEG[target_group], solved from this image's own skin-pixel
+    L/b statistics (not a flat factor tuned on a different source tone -
+    that overshoots/undershoots depending on how far the source already
+    is from the target)."""
+    mask = _get_skin_mask(image_bgr)
     lab = cv2.cvtColor(image_bgr, cv2.COLOR_BGR2LAB).astype(np.float32)
-    l, a, b = cv2.split(lab)
-    l = np.clip(l * l_factor, 0, 255)
-    lab = cv2.merge([l, a, b]).astype(np.uint8)
-    return cv2.cvtColor(lab, cv2.COLOR_LAB2BGR)
+    L = lab[:, :, 0] * (100.0 / 255.0)
+    b = lab[:, :, 2] - 128.0
+
+    if mask is not None and mask.any():
+        L_med = float(np.median(L[mask > 0]))
+        b_med = float(np.median(b[mask > 0]))
+    else:
+        L_med = float(np.median(L))
+        b_med = float(np.median(b))
+    b_med = b_med if abs(b_med) > 1e-3 else 1e-3
+
+    target_L = 50.0 + b_med * np.tan(np.radians(TARGET_ITA_DEG[target_group]))
+    target_L = float(np.clip(target_L, 5.0, 95.0))
+    factor = target_L / max(L_med, 1e-3)
+    factor = float(np.clip(factor, 0.30, 3.2))  # keep the shift visually plausible
+
+    l, a, b_ch = cv2.split(lab)
+    l = np.clip(l * factor, 0, 255)
+    lab_out = cv2.merge([l, a, b_ch]).astype(np.uint8)
+    return cv2.cvtColor(lab_out, cv2.COLOR_LAB2BGR)
 
 
 def save_pair(image, mask, out_raw_dir, out_masks_dir, name):
@@ -163,7 +217,6 @@ def process_class(class_folder, rng, stats):
     os.makedirs(out_masks_dir, exist_ok=True)
 
     multiplier = GEOMETRIC_MULTIPLIER[class_folder]
-    do_sim = class_folder in SIM_CLASSES
 
     image_files = sorted(
         f for f in os.listdir(class_raw_dir)
@@ -197,18 +250,18 @@ def process_class(class_folder, rng, stats):
             save_pair(aug_image, aug_mask, out_raw_dir, out_masks_dir, f"{stem}_aug_{name}")
             stats["geometric"] += 1
 
-        if do_sim:
-            sim_medium = simulate_skin_tone(image, 0.78)
-            sim_dark = simulate_skin_tone(image, 0.58)
+        native_group = classify_skin_tone(image)
+        for target_group in SKIN_TONE_GROUPS:
+            if target_group == native_group:
+                continue
+            sim = simulate_target_tone(image, target_group)
+            tag = target_group.lower()
             # flipped sims must flip the mask too, or the lesion location
             # in the mask no longer matches the (mirrored) image content
-            save_pair(sim_medium, mask.copy(), out_raw_dir, out_masks_dir, f"{stem}_sim_medium")
-            save_pair(sim_dark, mask.copy(), out_raw_dir, out_masks_dir, f"{stem}_sim_dark")
-            save_pair(cv2.flip(sim_medium, 1), cv2.flip(mask, 1),
-                      out_raw_dir, out_masks_dir, f"{stem}_sim_medium_flip")
-            save_pair(cv2.flip(sim_dark, 1), cv2.flip(mask, 1),
-                      out_raw_dir, out_masks_dir, f"{stem}_sim_dark_flip")
-            stats["sim"] += 4
+            save_pair(sim, mask.copy(), out_raw_dir, out_masks_dir, f"{stem}_sim_{tag}")
+            save_pair(cv2.flip(sim, 1), cv2.flip(mask, 1),
+                      out_raw_dir, out_masks_dir, f"{stem}_sim_{tag}_flip")
+            stats["sim"] += 2
 
 
 def main():
