@@ -21,15 +21,7 @@ FOLDER_TO_LABEL = {
     "2_psoriasis": "Psoriasis",
 }
 
-TRAIN_RATIO, VAL_RATIO = 0.7, 0.15
-
-# Raw photo counts per class (87/63/95) are all below this, so hitting it
-# requires pulling augmented copies of held-out source photos into test
-# too (grouped with their source - see below), not just raw originals.
-TEST_TARGET_PER_CLASS = 100
-# Never let the volume target eat more than this fraction of a class's
-# original photos, so train/val still have enough real photos to learn from.
-MAX_TEST_ORIGINAL_FRACTION = 0.5
+TRAIN_RATIO, VAL_RATIO, TEST_RATIO = 0.65, 0.15, 0.20
 
 # scripts/augment_full.py names every augmented file "<source_stem>_aug_*"
 # or "<source_stem>_sim_*" - stripping at the first of these markers
@@ -141,30 +133,29 @@ def main():
         rng.shuffle(class_rows)
         n_class = len(class_rows)
 
-        # Greedily pull originals into test (bringing their augmented
-        # variants along) until the volume target is hit, capped so test
-        # can't eat more than half the class's real photos.
-        max_test_originals = max(1, int(n_class * MAX_TEST_ORIGINAL_FRACTION))
-        test_originals = []
-        test_total_images = 0
-        i = 0
-        while (i < n_class and i < max_test_originals
-               and test_total_images < TEST_TARGET_PER_CLASS):
-            row = class_rows[i]
-            key = (label, row["stem"])
-            test_originals.append(row)
-            test_total_images += 1 + len(aug_by_source.get(key, []))
-            i += 1
+        # Stratified split of ORIGINAL photos only. val/test get no
+        # augmented siblings at all - they're near-duplicates of a train
+        # or test photo (same lesion, just flipped/rotated/recolored), so
+        # putting them in test would just be measuring the model against
+        # copies of images it may already partly recognize, inflating the
+        # reported accuracy instead of testing real generalization.
+        n_test = max(1, round(n_class * TEST_RATIO))
+        n_val = max(1, round(n_class * VAL_RATIO))
+        # never let test+val eat every original, leave train >= 1
+        while n_test + n_val >= n_class and (n_test > 1 or n_val > 1):
+            if n_test >= n_val and n_test > 1:
+                n_test -= 1
+            elif n_val > 1:
+                n_val -= 1
+            else:
+                break
 
-        remaining = class_rows[i:]
-        n_val = max(1, int(round(n_class * VAL_RATIO))) if len(remaining) > 2 else 0
-        n_val = min(n_val, max(0, len(remaining) - 1))
-        val_originals = remaining[:n_val]
-        train_originals = remaining[n_val:]
+        test_originals = class_rows[:n_test]
+        val_originals = class_rows[n_test:n_test + n_val]
+        train_originals = class_rows[n_test + n_val:]
 
         for row in test_originals:
             splits["test"].append(row)
-            splits["test"].extend(aug_by_source.get((label, row["stem"]), []))
         for row in val_originals:
             splits["val"].append(row)
         for row in train_originals:
@@ -172,7 +163,7 @@ def main():
             splits["train"].extend(aug_by_source.get((label, row["stem"]), []))
 
         print(f"{label:<20} originals={n_class:>4}  "
-              f"-> test {len(test_originals):>3} photos ({test_total_images:>3} incl. augmented), "
+              f"-> test {len(test_originals):>3} photos, "
               f"val {len(val_originals):>3} photos, "
               f"train {len(train_originals):>3} photos "
               f"({sum(1 + len(aug_by_source.get((label, r['stem']), [])) for r in train_originals):>4} incl. augmented)")

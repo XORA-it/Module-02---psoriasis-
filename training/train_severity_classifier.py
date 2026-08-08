@@ -51,8 +51,16 @@ def main():
     train_loader = DataLoader(train_ds, batch_size=16, shuffle=True, num_workers=2)
     val_loader = DataLoader(val_ds, batch_size=16, shuffle=False, num_workers=2)
 
+    # Inverse-frequency class weights - safety net against whatever residual
+    # class imbalance survives the offline augmentation step (dataset sizes
+    # differ class to class since raw photo counts do), so a minority class
+    # isn't cheaply ignored by the loss just because it has fewer images.
+    class_counts = torch.bincount(torch.tensor(train_ds.targets), minlength=len(CLASS_NAMES)).float()
+    class_weights = (class_counts.sum() / (len(CLASS_NAMES) * class_counts)).to(device)
+    print(f"Train class counts: {class_counts.tolist()}  ->  loss weights: {class_weights.tolist()}")
+
     model = SeverityClassifier(num_classes=len(CLASS_NAMES)).to(device)
-    criterion = nn.CrossEntropyLoss()
+    criterion = nn.CrossEntropyLoss(weight=class_weights)
     optimizer = torch.optim.Adam(model.parameters(), lr=1e-4)
 
     best_acc = 0.0
